@@ -139,11 +139,11 @@ The entrypoint reads the uppercase equivalents of action inputs, except `repo` a
 
 ## 🔗 Adjacent Repositories
 
-- [gojiplus/advertiser](https://github.com/gojiplus/advertiser) — Posts to bsky a one-liner about one of your repos. with some min. number of stars \(5\) using OpenAI
-- [gojiplus/starclass](https://github.com/gojiplus/starclass) — Create Taxonomy and Tags for Liked Github Repositories
-- [gojiplus/allstar](https://github.com/gojiplus/allstar) — Tally stats across all the public repos. in your orgs. and under your username
-- [gojiplus/ycombo](https://github.com/gojiplus/ycombo) — ycombo: Post a Random GitHub Repo to Hacker News
-- [gojiplus/foliolab](https://github.com/gojiplus/foliolab) — FolioLab is an app that allows you to create a portfolio from your git repositories.
+- [gojiplus/advertiser](https://github.com/gojiplus/advertiser) — GitHub Action that posts one of your papers or repositories to Bluesky on a schedule
+- [gojiplus/starclass](https://github.com/gojiplus/starclass) — GitHub Action that clusters your starred repositories into topics by semantic similarity
+- [gojiplus/allstar](https://github.com/gojiplus/allstar) — GitHub Action that totals stars, forks and issues across all public repositories of your users and orgs
+- [gojiplus/ycombo](https://github.com/gojiplus/ycombo) — GitHub Action that submits a random repository of yours to Hacker News as a Show HN post
+- [gojiplus/foliolab](https://github.com/gojiplus/foliolab) — Build a portfolio website from your GitHub repositories, with AI-written project summaries; web app and GitHub Action
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
