@@ -1,7 +1,4 @@
-import os
 import re
-import tempfile
-from pathlib import Path
 
 START = b"<!-- adjacent:start -->"
 END = b"<!-- adjacent:end -->"
@@ -40,16 +37,3 @@ def render(original, recommendations):
         ["", "_Powered by [Adjacent](https://github.com/gojiplus/adjacent)_", "", ""]
     )
     return original[:start] + newline.join(lines).encode() + original[end:]
-
-
-def write_atomic(path, data):
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-            temporary = Path(stream.name)
-            stream.write(data)
-        temporary.chmod(path.stat().st_mode)
-        os.replace(temporary, path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)

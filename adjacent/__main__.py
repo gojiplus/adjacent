@@ -6,7 +6,7 @@ from pathlib import Path
 from adjacent.config import Config
 from adjacent.github import GitHub, GitHubError
 from adjacent.ranking import eligible, rank
-from adjacent.render import bounds, escape, render, write_atomic
+from adjacent.render import bounds, escape, render
 
 
 def run(env=None, client=None):
@@ -38,7 +38,7 @@ def run(env=None, client=None):
     updated = render(original, recommendations)
     changed = updated != original
     if changed and not config.dry_run:
-        write_atomic(config.path, updated)
+        config.path.write_bytes(updated)
     summary = [
         f"Adjacent: {len(recommendations)} recommendations; "
         f"changed={str(changed).lower()}; dry_run={str(config.dry_run).lower()}",
