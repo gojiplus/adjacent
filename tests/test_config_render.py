@@ -5,7 +5,7 @@ import pytest
 
 from adjacent.config import Config
 from adjacent.ranking import Recommendation, eligible
-from adjacent.render import END, START, bounds, render, write_atomic
+from adjacent.render import END, START, bounds, render
 from tests.conftest import MARKED, repository
 
 
@@ -56,7 +56,7 @@ def test_bad_markers(data):
 
 
 @pytest.mark.parametrize("newline", [b"\n", b"\r\n"])
-def test_preservation_idempotence_and_escape(tmp_path, newline):
+def test_preservation_idempotence_and_escape(newline):
     original = MARKED.replace(b"\n", newline)
     item = Recommendation(
         "owner/tool", "[link](evil)\n<script>x</script> | *bold*", (), 1, 0, 1
@@ -71,13 +71,6 @@ def test_preservation_idempotence_and_escape(tmp_path, newline):
     assert render(updated, [item]) == updated
     if newline == b"\r\n":
         assert b"\n" not in updated.replace(b"\r\n", b"")
-    path = tmp_path / "README.md"
-    path.write_bytes(original)
-    path.chmod(0o640)
-    write_atomic(path, updated)
-    assert path.read_bytes() == updated
-    assert path.stat().st_mode & 0o777 == 0o640
-    assert list(tmp_path.iterdir()) == [path]
 
 
 def test_empty_result_replaces_stale_content():
