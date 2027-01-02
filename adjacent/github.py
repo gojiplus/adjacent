@@ -31,7 +31,7 @@ class GitHub:
         for attempt in range(4):
             try:
                 response = self.session.get(url, timeout=(10, 30))
-            except (requests.Timeout, requests.ConnectionError):
+            except requests.Timeout, requests.ConnectionError:
                 if attempt == 3:
                     raise GitHubError("GitHub request failed after retries") from None
                 self.sleep(2**attempt)
@@ -61,7 +61,7 @@ class GitHub:
                         delay,
                         float(response.headers["X-RateLimit-Reset"]) - self.now() + 1,
                     )
-            except (ValueError, KeyError):
+            except ValueError, KeyError:
                 raise GitHubError("Invalid GitHub rate-limit headers") from None
             if delay > 300:
                 raise GitHubError(
@@ -137,5 +137,5 @@ class GitHub:
             return base64.b64decode(
                 "".join(data["content"].split()), validate=True
             ).decode("utf-8")
-        except (ValueError, UnicodeError):
+        except ValueError, UnicodeError:
             raise GitHubError("Invalid README encoding") from None
