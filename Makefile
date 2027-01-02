@@ -1,5 +1,5 @@
 PYTHON ?= uv run python
-PYTHON_VERSION ?= 3.13
+PYTHON_VERSION ?= 3.14
 ACTIONLINT_IMAGE ?= rhysd/actionlint:1.7.12
 
 .PHONY: check check-python test lint format ci-docker
