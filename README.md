@@ -105,7 +105,7 @@ API calls have timeouts and up to three retries for transient failures. Rate-lim
 
 Wrap the existing generated section, including its heading and attribution, in the marker pair shown above. Keep manually written content outside it. Heading-based replacement and automatic method fallback have been removed.
 
-Review recommendations with `dry_run` before enabling writes. Default filtering now excludes archives, forks, and templates, and raw scoring can produce fewer recommendations than earlier versions. Use the opt-ins or adjust `min_score` if needed. The action runs Python 3.13; development checks also cover Python 3.14.
+Review recommendations with `dry_run` before enabling writes. Default filtering now excludes archives, forks, and templates, and raw scoring can produce fewer recommendations than earlier versions. Use the opt-ins or adjust `min_score` if needed. The action runs Python 3.14; development checks also cover Python 3.14.
 
 ## Development
 
